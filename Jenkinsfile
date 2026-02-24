@@ -48,9 +48,6 @@ pipeline {
                 # Replace image tag inside deployment.yaml
                 sed -i "s/IMAGE_TAG/${BUILD_NUMBER}/g" k8s/deployment.yaml
 
-                # Load image into Minikube
-                minikube image load vivekvodnala/my-node-app:${BUILD_NUMBER}
-
                 # Apply manifests
                 minikube kubectl -- apply -f k8s/deployment.yaml
                 minikube kubectl -- apply -f k8s/service.yaml
